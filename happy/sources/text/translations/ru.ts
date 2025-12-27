@@ -402,6 +402,7 @@ export const ru: TranslationStructure = {
             claude: 'Claude',
             codex: 'Codex',
             gemini: 'Gemini',
+            opencode: 'OpenCode',
         },
         model: {
             title: 'МОДЕЛЬ',
@@ -419,6 +420,16 @@ export const ru: TranslationStructure = {
         },
         geminiPermissionMode: {
             title: 'РЕЖИМ РАЗРЕШЕНИЙ',
+            default: 'По умолчанию',
+            acceptEdits: 'Принимать правки',
+            plan: 'Режим планирования',
+            bypassPermissions: 'YOLO режим',
+            badgeAcceptAllEdits: 'Принимать все правки',
+            badgeBypassAllPermissions: 'Обход всех разрешений',
+            badgePlanMode: 'Режим планирования',
+        },
+        opencodePermissionMode: {
+            title: 'РЕЖИМ РАЗРЕШЕНИЙ OPENCODE',
             default: 'По умолчанию',
             acceptEdits: 'Принимать правки',
             plan: 'Режим планирования',

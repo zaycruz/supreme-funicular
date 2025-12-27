@@ -55,7 +55,7 @@ interface AgentInputProps {
     };
     alwaysShowContextSize?: boolean;
     onFileViewerPress?: () => void;
-    agentType?: 'claude' | 'codex' | 'gemini';
+    agentType?: 'claude' | 'codex' | 'gemini' | 'opencode';
     onAgentClick?: () => void;
     machineName?: string | null;
     onMachineClick?: () => void;
@@ -290,9 +290,10 @@ export const AgentInput = React.memo(React.forwardRef<MultiTextInputHandle, Agen
 
     const hasText = props.value.trim().length > 0;
     
-    // Check if this is a Codex or Gemini session
+    // Check if this is a Codex, Gemini, or OpenCode session
     const isCodex = props.metadata?.flavor === 'codex';
     const isGemini = props.metadata?.flavor === 'gemini';
+    const isOpencode = props.metadata?.flavor === 'opencode';
 
     // Calculate context warning
     const contextWarning = props.usageData?.contextSize
@@ -447,7 +448,7 @@ export const AgentInput = React.memo(React.forwardRef<MultiTextInputHandle, Agen
             if (event.key === 'Tab' && event.shiftKey && props.onPermissionModeChange) {
                 const modeOrder: PermissionMode[] = isCodex
                     ? ['default', 'read-only', 'safe-yolo', 'yolo']
-                    : ['default', 'acceptEdits', 'plan', 'bypassPermissions']; // Claude and Gemini share same modes
+                    : ['default', 'acceptEdits', 'plan', 'bypassPermissions']; // Claude, Gemini, and OpenCode share same modes
                 const currentIndex = modeOrder.indexOf(props.permissionMode || 'default');
                 const nextIndex = (currentIndex + 1) % modeOrder.length;
                 props.onPermissionModeChange(modeOrder[nextIndex]);
@@ -503,11 +504,11 @@ export const AgentInput = React.memo(React.forwardRef<MultiTextInputHandle, Agen
                                 {/* Permission Mode Section */}
                                 <View style={styles.overlaySection}>
                                     <Text style={styles.overlaySectionTitle}>
-                                        {isCodex ? t('agentInput.codexPermissionMode.title') : isGemini ? t('agentInput.geminiPermissionMode.title') : t('agentInput.permissionMode.title')}
+                                        {isCodex ? t('agentInput.codexPermissionMode.title') : isGemini ? t('agentInput.geminiPermissionMode.title') : isOpencode ? t('agentInput.opencodePermissionMode.title') : t('agentInput.permissionMode.title')}
                                     </Text>
                                     {(isCodex
                                         ? (['default', 'read-only', 'safe-yolo', 'yolo'] as const)
-                                        : (['default', 'acceptEdits', 'plan', 'bypassPermissions'] as const) // Claude and Gemini share same modes
+                                        : (['default', 'acceptEdits', 'plan', 'bypassPermissions'] as const) // Claude, Gemini, and OpenCode share same modes
                                     ).map((mode) => {
                                         const modeConfig = isCodex ? {
                                             'default': { label: t('agentInput.codexPermissionMode.default') },
@@ -519,6 +520,11 @@ export const AgentInput = React.memo(React.forwardRef<MultiTextInputHandle, Agen
                                             acceptEdits: { label: t('agentInput.geminiPermissionMode.acceptEdits') },
                                             plan: { label: t('agentInput.geminiPermissionMode.plan') },
                                             bypassPermissions: { label: t('agentInput.geminiPermissionMode.bypassPermissions') },
+                                        } : isOpencode ? {
+                                            default: { label: t('agentInput.opencodePermissionMode.default') },
+                                            acceptEdits: { label: t('agentInput.opencodePermissionMode.acceptEdits') },
+                                            plan: { label: t('agentInput.opencodePermissionMode.plan') },
+                                            bypassPermissions: { label: t('agentInput.opencodePermissionMode.bypassPermissions') },
                                         } : {
                                             default: { label: t('agentInput.permissionMode.default') },
                                             acceptEdits: { label: t('agentInput.permissionMode.acceptEdits') },
@@ -672,6 +678,11 @@ export const AgentInput = React.memo(React.forwardRef<MultiTextInputHandle, Agen
                                             props.permissionMode === 'acceptEdits' ? t('agentInput.geminiPermissionMode.badgeAcceptAllEdits') :
                                                 props.permissionMode === 'bypassPermissions' ? t('agentInput.geminiPermissionMode.badgeBypassAllPermissions') :
                                                     props.permissionMode === 'plan' ? t('agentInput.geminiPermissionMode.badgePlanMode') : ''
+                                    ) : isOpencode ? (
+                                        props.permissionMode === 'default' ? t('agentInput.opencodePermissionMode.default') :
+                                            props.permissionMode === 'acceptEdits' ? t('agentInput.opencodePermissionMode.badgeAcceptAllEdits') :
+                                                props.permissionMode === 'bypassPermissions' ? t('agentInput.opencodePermissionMode.badgeBypassAllPermissions') :
+                                                    props.permissionMode === 'plan' ? t('agentInput.opencodePermissionMode.badgePlanMode') : ''
                                     ) : (
                                         props.permissionMode === 'default' ? t('agentInput.permissionMode.default') :
                                             props.permissionMode === 'acceptEdits' ? t('agentInput.permissionMode.badgeAcceptAllEdits') :
@@ -759,7 +770,7 @@ export const AgentInput = React.memo(React.forwardRef<MultiTextInputHandle, Agen
                                         fontWeight: '600',
                                         ...Typography.default('semiBold'),
                                     }}>
-                                        {props.agentType === 'claude' ? t('agentInput.agent.claude') : props.agentType === 'codex' ? t('agentInput.agent.codex') : t('agentInput.agent.gemini')}
+                                        {props.agentType === 'opencode' ? t('agentInput.agent.opencode') : props.agentType === 'claude' ? t('agentInput.agent.claude') : props.agentType === 'codex' ? t('agentInput.agent.codex') : t('agentInput.agent.gemini')}
                                     </Text>
                                 </Pressable>
                             )}

@@ -22,6 +22,7 @@ const flavorIcons = {
     claude: require('@/assets/images/icon-claude.png'),
     codex: require('@/assets/images/icon-gpt.png'),
     gemini: require('@/assets/images/icon-gemini.png'),
+    opencode: require('@/assets/images/icon-tauri.png'), // OpenCode TUI - uses terminal icon
 };
 
 const styles = StyleSheet.create((theme) => ({
@@ -69,7 +70,7 @@ export const Avatar = React.memo((props: AvatarProps) => {
             const effectiveFlavor = flavor || 'claude';
             const flavorIcon = flavorIcons[effectiveFlavor as keyof typeof flavorIcons] || flavorIcons.claude;
             const circleSize = Math.round(size * 0.35);
-            const iconSize = effectiveFlavor === 'codex'
+            const iconSize = (effectiveFlavor === 'codex' || effectiveFlavor === 'opencode')
                 ? Math.round(size * 0.25)
                 : effectiveFlavor === 'claude'
                     ? Math.round(size * 0.28)
@@ -88,7 +89,7 @@ export const Avatar = React.memo((props: AvatarProps) => {
                             source={flavorIcon}
                             style={{ width: iconSize, height: iconSize }}
                             contentFit="contain"
-                            tintColor={effectiveFlavor === 'codex' ? theme.colors.text : undefined}
+                            tintColor={(effectiveFlavor === 'codex' || effectiveFlavor === 'opencode') ? theme.colors.text : undefined}
                         />
                     </View>
                 </View>
@@ -113,9 +114,9 @@ export const Avatar = React.memo((props: AvatarProps) => {
     const effectiveFlavor = flavor || 'claude';
     const flavorIcon = flavorIcons[effectiveFlavor as keyof typeof flavorIcons] || flavorIcons.claude;
     // Make icons smaller while keeping same circle size
-    // Claude slightly bigger than codex
+    // Claude slightly bigger than codex/opencode
     const circleSize = Math.round(size * 0.35);
-    const iconSize = effectiveFlavor === 'codex'
+    const iconSize = (effectiveFlavor === 'codex' || effectiveFlavor === 'opencode')
         ? Math.round(size * 0.25)
         : effectiveFlavor === 'claude'
             ? Math.round(size * 0.28)
@@ -136,7 +137,7 @@ export const Avatar = React.memo((props: AvatarProps) => {
                         source={flavorIcon}
                         style={{ width: iconSize, height: iconSize }}
                         contentFit="contain"
-                        tintColor={effectiveFlavor === 'codex' ? theme.colors.text : undefined}
+                        tintColor={(effectiveFlavor === 'codex' || effectiveFlavor === 'opencode') ? theme.colors.text : undefined}
                     />
                 </View>
             </View>

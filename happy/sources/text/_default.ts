@@ -113,7 +113,7 @@ export const en = {
         developer: 'Developer',
         developerTools: 'Developer Tools',
         about: 'About',
-        aboutFooter: 'Happy Coder is a Codex and Claude Code mobile client. It\'s fully end-to-end encrypted and your account is stored only on your device. Not affiliated with Anthropic.',
+        aboutFooter: 'Happy Coder is an OpenCode, Codex and Claude Code mobile client. It\'s fully end-to-end encrypted and your account is stored only on your device. Not affiliated with Anthropic or OpenAI.',
         whatsNew: 'What\'s New',
         whatsNewSubtitle: 'See the latest updates and improvements',
         reportIssue: 'Report an Issue',
@@ -392,6 +392,7 @@ export const en = {
             claude: 'Claude',
             codex: 'Codex',
             gemini: 'Gemini',
+            opencode: 'OpenCode',
         },
         model: {
             title: 'MODEL',
@@ -409,6 +410,16 @@ export const en = {
         },
         geminiPermissionMode: {
             title: 'GEMINI PERMISSION MODE',
+            default: 'Default',
+            acceptEdits: 'Accept Edits',
+            plan: 'Plan Mode',
+            bypassPermissions: 'Yolo Mode',
+            badgeAcceptAllEdits: 'Accept All Edits',
+            badgeBypassAllPermissions: 'Bypass All Permissions',
+            badgePlanMode: 'Plan Mode',
+        },
+        opencodePermissionMode: {
+            title: 'OPENCODE PERMISSION MODE',
             default: 'Default',
             acceptEdits: 'Accept Edits',
             plan: 'Plan Mode',

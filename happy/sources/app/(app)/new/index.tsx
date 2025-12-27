@@ -210,36 +210,38 @@ function NewSessionScreen() {
     // Agent selection
     //
 
-    const [agentType, setAgentType] = React.useState<'claude' | 'codex' | 'gemini'>(() => {
+    const [agentType, setAgentType] = React.useState<'claude' | 'codex' | 'gemini' | 'opencode'>(() => {
         // Check if agent type was provided in temp data
         if (tempSessionData?.agentType) {
             // Only allow gemini if experiments are enabled
             if (tempSessionData.agentType === 'gemini' && !experimentsEnabled) {
-                return 'claude';
+                return 'opencode';
             }
             return tempSessionData.agentType;
         }
-        // Initialize with last used agent if valid, otherwise default to 'claude'
-        if (lastUsedAgent === 'claude' || lastUsedAgent === 'codex') {
+        // Initialize with last used agent if valid, otherwise default to 'opencode'
+        if (lastUsedAgent === 'opencode' || lastUsedAgent === 'claude' || lastUsedAgent === 'codex') {
             return lastUsedAgent;
         }
         // Only allow gemini if experiments are enabled
         if (lastUsedAgent === 'gemini' && experimentsEnabled) {
             return lastUsedAgent;
         }
-        return 'claude';
+        return 'opencode';
     });
 
     const handleAgentClick = React.useCallback(() => {
         setAgentType(prev => {
-            // Cycle: claude -> codex -> gemini (if experiments) -> claude
-            let newAgent: 'claude' | 'codex' | 'gemini';
-            if (prev === 'claude') {
+            // Cycle: opencode -> claude -> codex -> gemini (if experiments) -> opencode
+            let newAgent: 'claude' | 'codex' | 'gemini' | 'opencode';
+            if (prev === 'opencode') {
+                newAgent = 'claude';
+            } else if (prev === 'claude') {
                 newAgent = 'codex';
             } else if (prev === 'codex') {
-                newAgent = experimentsEnabled ? 'gemini' : 'claude';
+                newAgent = experimentsEnabled ? 'gemini' : 'opencode';
             } else {
-                newAgent = 'claude';
+                newAgent = 'opencode';
             }
             // Save the new selection immediately
             sync.applySettings({ lastUsedAgent: newAgent });
@@ -253,13 +255,13 @@ function NewSessionScreen() {
 
     const [permissionMode, setPermissionMode] = React.useState<PermissionMode>(() => {
         // Initialize with last used permission mode if valid, otherwise default to 'default'
-        const validClaudeGeminiModes: PermissionMode[] = ['default', 'acceptEdits', 'plan', 'bypassPermissions'];
+        const validClaudeGeminiOpencodeModes: PermissionMode[] = ['default', 'acceptEdits', 'plan', 'bypassPermissions'];
         const validCodexModes: PermissionMode[] = ['default', 'read-only', 'safe-yolo', 'yolo'];
 
         if (lastUsedPermissionMode) {
             if (agentType === 'codex' && validCodexModes.includes(lastUsedPermissionMode as PermissionMode)) {
                 return lastUsedPermissionMode as PermissionMode;
-            } else if ((agentType === 'claude' || agentType === 'gemini') && validClaudeGeminiModes.includes(lastUsedPermissionMode as PermissionMode)) {
+            } else if ((agentType === 'claude' || agentType === 'gemini' || agentType === 'opencode') && validClaudeGeminiOpencodeModes.includes(lastUsedPermissionMode as PermissionMode)) {
                 return lastUsedPermissionMode as PermissionMode;
             }
         }

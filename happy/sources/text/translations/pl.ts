@@ -402,6 +402,7 @@ export const pl: TranslationStructure = {
             claude: 'Claude',
             codex: 'Codex',
             gemini: 'Gemini',
+            opencode: 'OpenCode',
         },
         model: {
             title: 'MODEL',
@@ -419,6 +420,16 @@ export const pl: TranslationStructure = {
         },
         geminiPermissionMode: {
             title: 'TRYB UPRAWNIEŃ',
+            default: 'Domyślny',
+            acceptEdits: 'Akceptuj edycje',
+            plan: 'Tryb planowania',
+            bypassPermissions: 'Tryb YOLO',
+            badgeAcceptAllEdits: 'Akceptuj wszystkie edycje',
+            badgeBypassAllPermissions: 'Omiń wszystkie uprawnienia',
+            badgePlanMode: 'Tryb planowania',
+        },
+        opencodePermissionMode: {
+            title: 'TRYB UPRAWNIEŃ OPENCODE',
             default: 'Domyślny',
             acceptEdits: 'Akceptuj edycje',
             plan: 'Tryb planowania',
